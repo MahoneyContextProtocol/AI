@@ -1,0 +1,4 @@
+{
+  "name": "mcp-foundation",
+  "install": "npm ci\nnpm run build"
+}
