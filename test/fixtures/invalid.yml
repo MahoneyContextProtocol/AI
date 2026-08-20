@@ -1,0 +1,10 @@
+# Invalid: `not_a_real_feature` is not a known top-level field, and the strict
+# schema rejects unknown fields.
+site:
+  hostname: "https://example.com"
+
+ai_policy:
+  default_allow: true
+
+not_a_real_feature:
+  foo: bar

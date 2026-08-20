@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/MahoneyContextProtocol/mcp-foundation/config.schema.json",
+  "title": "mcp-foundation config",
+  "description": "Strict config schema. Unknown top-level fields fail validation. The robots.txt generator (Feature 01) consumes `site` and `ai_policy`; remaining feature blocks are accepted as planned-feature passthrough.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["site", "ai_policy"],
+  "properties": {
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostname"],
+      "properties": {
+        "hostname": {
+          "type": "string",
+          "description": "Site origin, https only, no trailing slash.",
+          "pattern": "^https://[^/]+$"
+        },
+        "sitemap_path": {
+          "type": "string",
+          "description": "Path to the sitemap. Defaults to /sitemap.xml.",
+          "pattern": "^/"
+        }
+      }
+    },
+    "ai_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_allow"],
+      "properties": {
+        "default_allow": { "type": "boolean" },
+        "ai_bots": {
+          "type": "object",
+          "additionalProperties": { "enum": ["allow", "disallow"] }
+        },
+        "content_signals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": { "enum": ["yes", "no"] },
+            "ai_train": { "enum": ["yes", "no"] },
+            "ai_input": { "enum": ["yes", "no"] }
+          }
+        }
+      }
+    },
+
+    "urls": { "type": "array" },
+    "link_headers": { "type": "array" },
+    "did_web": { "type": "object" },
+    "openapi_discovery": { "type": "object" },
+    "ai_txt": { "type": "object" },
+    "humans_txt": { "type": "object" },
+    "json_ld": { "type": "object" },
+    "security_txt": { "type": "object" },
+    "operate_txt": { "type": "object" },
+    "llms_txt": { "type": "object" },
+    "webmcp": { "type": "object" },
+    "agent_skills": { "type": "object" },
+    "a2a_agent_card": { "type": "object" },
+    "mcp_server_card": { "type": "object" },
+    "oauth_protected_resource": { "type": "object" },
+    "oauth_discovery": { "type": "object" },
+    "api_catalog": { "type": "object" },
+    "ai_preferences": { "type": "object" },
+    "markdown_negotiation": { "type": "object" }
+  }
+}

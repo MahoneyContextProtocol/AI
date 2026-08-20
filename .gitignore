@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Generated artifacts
+output/
+
+# Local config (copied from config.example.yml)
+config.yml
+
+# Logs / caches
+*.log
+.DS_Store
