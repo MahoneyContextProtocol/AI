@@ -1,0 +1,28 @@
+{
+  "name": "@mahoney-context-protocol/foundation",
+  "version": "0.1.0",
+  "description": "Portable, config-driven generators for the agent-native protocol layer. Part of Mahoney Context Protocol.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate": "tsx src/cli.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:verify": "bash test/verify/robots-txt.sh"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "js-yaml": "4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "4.0.9",
+    "@types/node": "22.10.2",
+    "fast-xml-parser": "4.5.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.9"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

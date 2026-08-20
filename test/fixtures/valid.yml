@@ -1,0 +1,13 @@
+site:
+  hostname: "https://example.com"
+  sitemap_path: "/sitemap.xml"
+
+ai_policy:
+  default_allow: true
+  ai_bots:
+    GPTBot: allow
+    CCBot: disallow
+  content_signals:
+    search: yes
+    ai_train: yes
+    ai_input: no
